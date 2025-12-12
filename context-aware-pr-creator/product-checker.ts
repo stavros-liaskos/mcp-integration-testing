@@ -1,31 +1,47 @@
 /**
- * Ticket Requirements:
+ * Ticket Requirements (KT-1):
  * 1. Check discount percentage on creation.
- * 2. If discount >= 20%, append "Sale" badge.
+ * 2. If discount >= 20%, append "HOT DEAL" badge (updated from comment).
  * 3. Store calculated price.
  */
 
+interface Badge {
+  label: string;
+  color: string;
+}
+
 interface Product {
-    id: number;
-    name: string;
-    originalPrice: number;
-    discountPercent: number;
-    finalPrice: number;
-  }
-  
-  function createProduct(
-    name: string, 
-    price: number, 
-    discount: number
-  ): Product {
-    return {
-      id: Math.floor(Math.random() * 1000),
-      name,
-      originalPrice: price,
-      discountPercent: discount,
-      finalPrice: price - (price * (discount / 100)),
+  id: number;
+  name: string;
+  originalPrice: number;
+  discountPercent: number;
+  finalPrice: number;
+  badge?: Badge;
+}
+
+function createProduct(
+  name: string, 
+  price: number, 
+  discount: number
+): Product {
+  const product: Product = {
+    id: Math.floor(Math.random() * 1000),
+    name,
+    originalPrice: price,
+    discountPercent: discount,
+    finalPrice: price - (price * (discount / 100)),
+  };
+
+  // Apply "HOT DEAL" badge if discount >= 20%
+  if (discount >= 20) {
+    product.badge = {
+      label: "HOT DEAL",
+      color: "#FF0000"
     };
   }
+
+  return product;
+}
   
   // --- Test Cases ---
   
